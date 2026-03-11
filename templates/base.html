@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --brand-primary: #0f766e;
+            --brand-primary-dark: #115e59;
+            --brand-ink: #0f172a;
+            --surface: #f8fafc;
+            --surface-soft: #ecfeff;
+            --card: #ffffff;
+            --line: #dbe5ef;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background:
+                radial-gradient(circle at 12% -5%, #cffafe 0%, transparent 38%),
+                radial-gradient(circle at 95% 0%, #f0fdfa 0%, transparent 30%),
+                linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--brand-ink);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .bg-blue-600 { background-color: var(--brand-primary) !important; }
+        .hover\:bg-blue-700:hover { background-color: var(--brand-primary-dark) !important; }
+        .text-blue-600 { color: var(--brand-primary) !important; }
+        .text-blue-700 { color: var(--brand-primary-dark) !important; }
+        .hover\:text-blue-600:hover,
+        .hover\:text-blue-700:hover { color: var(--brand-primary-dark) !important; }
+        .border-blue-500,
+        .border-blue-300 { border-color: var(--brand-primary) !important; }
+        .focus\:border-blue-500:focus { border-color: var(--brand-primary) !important; }
+        .bg-blue-100 { background-color: #ccfbf1 !important; }
+
+        .bg-white { background-color: var(--card) !important; }
+        .bg-slate-50 { background-color: var(--surface) !important; }
+        .from-slate-50 {
+            --tw-gradient-from: var(--surface) var(--tw-gradient-from-position) !important;
+            --tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position) !important;
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+        }
+        .via-slate-50 {
+            --tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position) !important;
+            --tw-gradient-stops: var(--tw-gradient-from), var(--surface) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+        }
+
+        .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.35rem 0.8rem;
+            color: #334155;
+            transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0.8rem;
+            right: 0.8rem;
+            bottom: 0.22rem;
+            height: 2px;
+            border-radius: 99px;
+            background: var(--brand-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 220ms ease;
+        }
+
+        .nav-link:hover {
+            color: var(--brand-primary-dark);
+            background: #e6fffb;
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-link.active {
+            color: var(--brand-primary-dark);
+            background: #e6fffb;
+            font-weight: 700;
+        }
+
+        .glass-nav {
+            background: rgba(248, 250, 252, 0.84);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+        }
+
+        .flash {
+            border: 1px solid transparent;
+            animation: toastIn 220ms ease;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="glass-nav sticky top-0 z-50">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <a href="/" class="flex items-center gap-2">
+            <span class="brand-font text-2xl font-extrabold tracking-tight text-teal-700">LaunchLab</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        {% if session.get("username") %}
+            {% if session.get("role") == "admin" %}
+                <a href="/admin/students" class="nav-link {% if request.path.startswith('/admin/students') or request.path.startswith('/admin/admin_students') %}active{% endif %}">Students</a>
+                <a href="/admin/courses" class="nav-link {% if request.path.startswith('/admin/courses') %}active{% endif %}">Courses</a>
+                <a href="/admin/enrollments" class="nav-link {% if request.path.startswith('/admin/enrollments') %}active{% endif %}">Enrollments</a>
+            {% else %}
+                <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+                <a href="/about" class="nav-link {% if request.path.startswith('/about') %}active{% endif %}">About</a>
+                <a href="/courses" class="nav-link {% if request.path.startswith('/courses') %}active{% endif %}">Courses</a>
+            {% endif %}
+        {% else %}
+            <a href="/" class="nav-link hidden sm:inline-flex {% if request.path == '/' %}active{% endif %}">Home</a>
+            <a href="/about" class="nav-link hidden sm:inline-flex {% if request.path.startswith('/about') %}active{% endif %}">About</a>
+            <a href="/courses" class="nav-link hidden sm:inline-flex {% if request.path.startswith('/courses') %}active{% endif %}">Courses</a>
+            <a href="/login" class="rounded-full border border-slate-300 px-4 py-1.5 text-slate-700 transition hover:border-teal-500 hover:text-teal-700">Login</a>
+            <a href="/register" class="rounded-full bg-blue-600 px-4 py-1.5 text-white transition hover:bg-blue-700">Sign Up</a>
+        {% endif %}
+        </div>
+
+        {% if session.get("username") %}
+            <div class="flex items-center gap-2">
+                <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-700 shadow-sm">{{ session.get("username") }}</span>
+                <a href="/logout" class="rounded-full bg-rose-500 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-rose-600">Logout</a>
+            </div>
+        {% endif %}
+    </div>
+</nav>
+
+<main class="px-4 py-6 sm:px-6">
+    {% block content %}{% endblock %}
+</main>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="fixed right-4 top-20 z-50 w-full max-w-sm">
+      {% for category, message in messages %}
+        <div class="flash mb-2 rounded-xl p-3 text-sm font-medium shadow-lg 
+            {% if category == 'success' %}border-green-200 bg-green-50 text-green-800
+            {% elif category == 'error' %}border-rose-200 bg-rose-50 text-rose-800
+            {% else %}border-slate-200 bg-white text-slate-700
+            {% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+</body>
+</html>

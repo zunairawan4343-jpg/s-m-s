@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+
+# Virtualenv
+.venv/
+venv/
+ENV/
+env/
+
+# Local tooling/temp
+.tmp/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
